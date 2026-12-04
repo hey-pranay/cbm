@@ -19,15 +19,7 @@ public class CustomerController {
         this.customerService = customerService;
     }
 
-    public ResponseEntity<Customer> getCustomerById(
-            @PathVariable("id") Integer id) {
-
-        return customerService.getCustomerById(id)
-                .map(ResponseEntity::ok)
-                .orElseGet(() -> ResponseEntity.notFound().build());
-    }
-
-
+    // Get all customers with pagination
     @GetMapping
     public Page<Customer> getAllCustomers(
             @RequestParam(name = "page", defaultValue = "0") int page) {
@@ -35,5 +27,13 @@ public class CustomerController {
         return customerService.getAllCustomers(page);
     }
 
+    // Get customer by ID
+    @GetMapping("/{id}")
+    public ResponseEntity<Customer> getCustomerById(
+            @PathVariable("id") Integer id) {
 
+        return customerService.getCustomerById(id)
+                .map(ResponseEntity::ok)
+                .orElseGet(() -> ResponseEntity.notFound().build());
+    }
 }
