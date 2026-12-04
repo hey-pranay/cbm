@@ -7,26 +7,26 @@ import java.time.LocalDate;
 @Table(name = "orders")
 public class Orders {
 
-    @Id
-    @Column(name = "orderNumber", nullable = false)
+    @Id//primary key
+    @Column(name = "orderNumber", nullable = false)//unique identifier for each order
     private int orderNumber;
 
-    @Column(name = "orderDate", nullable = false)
+    @Column(name = "orderDate", nullable = false)//date of the order
     private LocalDate orderDate;
 
-    @Column(name = "requiredDate", nullable = false)
+    @Column(name = "requiredDate", nullable = false)//date by which the order is required to be delivered
     private LocalDate requiredDate;
 
-    @Column(name = "shippedDate")
+    @Column(name = "shippedDate")//date when the order was shipped
     private LocalDate shippedDate;
 
-    @Column(name = "status", nullable = false, length = 15)
+    @Column(name = "status", nullable = false, length = 15)//status of the order (e.g., "Shipped", "Cancelled", etc.)
     private String status;
 
-    @Column(name = "comments", columnDefinition = "TEXT")
+    @Column(name = "comments", columnDefinition = "TEXT")//additional comments or notes about the order
     private String comments;
 
-    @Column(name = "customerNumber", nullable = false)
+    @Column(name = "customerNumber", nullable = false)//foreign key referencing the customer who placed the order
     private int customerNumber;
 
     // Default Constructor
