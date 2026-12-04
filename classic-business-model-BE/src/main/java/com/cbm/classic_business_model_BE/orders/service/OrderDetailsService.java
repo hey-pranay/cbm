@@ -3,7 +3,13 @@ package com.cbm.classic_business_model_BE.orders.service;
 import com.cbm.classic_business_model_BE.orders.entity.OrderDetails;
 import com.cbm.classic_business_model_BE.orders.entity.OrderDetailsId;
 import com.cbm.classic_business_model_BE.orders.repository.OrderDetailsRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 import java.util.Optional;
@@ -17,8 +23,23 @@ public class OrderDetailsService {
         this.orderDetailsRepository = orderDetailsRepository;
     }
 
-    public List<OrderDetails> getAllOrderDetails() {
-        return orderDetailsRepository.findAll();
+    // Retrieve order details with pagination
+    public Page<OrderDetails> getAllOrderDetails(int page) {
+        if (page < 0) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Page number cannot be negative"
+            );
+        }
+
+        Pageable pageable = PageRequest.of(
+                page,
+                10,
+                Sort.by("id.orderNumber").ascending()
+                        .and(Sort.by("id.productCode").ascending())
+        );
+
+        return orderDetailsRepository.findAll(pageable);
     }
 
     public Optional<OrderDetails> getOrderDetailById(int orderNumber, String productCode) {

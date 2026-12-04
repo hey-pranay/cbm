@@ -2,6 +2,7 @@ package com.cbm.classic_business_model_BE.orders.controller;
 
 import com.cbm.classic_business_model_BE.orders.entity.OrderDetails;
 import com.cbm.classic_business_model_BE.orders.service.OrderDetailsService;
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -18,10 +19,11 @@ public class OrderDetailsController {
         this.orderDetailsService = orderDetailsService;
     }
 
-    // GET all order details
+    // GET order details with pagination
     @GetMapping
-    public ResponseEntity<List<OrderDetails>> getAllOrderDetails() {
-        return ResponseEntity.ok(orderDetailsService.getAllOrderDetails());
+    public Page<OrderDetails> getAllOrderDetails(
+            @RequestParam(name = "page", defaultValue = "0") int page) {
+        return orderDetailsService.getAllOrderDetails(page);
     }
 
     // GET a specific line item by composite key (orderNumber + productCode)
