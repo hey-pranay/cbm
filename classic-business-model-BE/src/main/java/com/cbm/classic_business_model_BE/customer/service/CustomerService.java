@@ -23,8 +23,7 @@ public class CustomerService {
         this.customerRepository = customerRepository;
     }
 
-    // Get all customers
-    // Retrieve customers with pagination
+
     public Page<Customer> getAllCustomers(int page) {
 
         if (page < 0) {
@@ -42,5 +41,11 @@ public class CustomerService {
         return customerRepository.findAll(pageable);
     }
 
+
+    public Optional<Customer> getCustomerById(Integer id) {
+        return customerRepository.findById(id);
+    }
+
+    // NEW CODE ENDS HERE
 
 }

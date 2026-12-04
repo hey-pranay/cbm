@@ -12,7 +12,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 @RestControllerAdvice(
-        basePackages = "com.classic.business.customer.controller")
+        basePackages = "com.cbm.classic_business_model_BE.customer.controller")
 public class CustomerExceptionHandler {
 
     // Handle customer validation and business logic errors

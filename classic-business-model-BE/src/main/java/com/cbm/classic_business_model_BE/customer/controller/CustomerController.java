@@ -19,8 +19,15 @@ public class CustomerController {
         this.customerService = customerService;
     }
 
-    // Get all customers
-    // Get customers with pagination
+    public ResponseEntity<Customer> getCustomerById(
+            @PathVariable("id") Integer id) {
+
+        return customerService.getCustomerById(id)
+                .map(ResponseEntity::ok)
+                .orElseGet(() -> ResponseEntity.notFound().build());
+    }
+
+
     @GetMapping
     public Page<Customer> getAllCustomers(
             @RequestParam(name = "page", defaultValue = "0") int page) {
