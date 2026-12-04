@@ -4,8 +4,7 @@ import com.cbm.classic_business_model_BE.product.dto.ProductDTO;
 import com.cbm.classic_business_model_BE.product.service.ProductService;
 
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
+import org.springframework.data.domain.Page;
 
 @RestController
 @RequestMapping("/api/products")
@@ -18,7 +17,9 @@ public class ProductController {
     }
 
     @GetMapping
-    public List<ProductDTO> getAllProducts() {
-        return productService.getAllProducts();
+    public Page<ProductDTO> getAllProducts(
+            @RequestParam(name = "page", defaultValue = "0") int page) {
+
+        return productService.getAllProducts(page);
     }
 }

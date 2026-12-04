@@ -5,9 +5,11 @@ import com.cbm.classic_business_model_BE.product.dto.ProductDTO;
 import com.cbm.classic_business_model_BE.product.repository.ProductRepository;
 
 import org.springframework.stereotype.Service;
-
-import java.util.ArrayList;
-import java.util.List;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
 
 @Service
 public class ProductService {
@@ -18,25 +20,25 @@ public class ProductService {
         this.productRepository = productRepository;
     }
 
-    public List<ProductDTO> getAllProducts() {
+    public Page<ProductDTO> getAllProducts(int page) {
 
-        List<Product> products =
-                productRepository.findAllByOrderByProductCodeAsc();
-
-        List<ProductDTO> productList = new ArrayList<>();
-
-        for (Product product : products) {
-
-            ProductDTO dto = new ProductDTO(
-                    product.getProductCode(),
-                    product.getProductName(),
-                    product.getProductLine(),
-                    product.getBuyPrice()
+        if (page < 0) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Page number cannot be negative"
             );
-
-            productList.add(dto);
         }
 
-        return productList;
+        Pageable pageable = PageRequest.of(page, 10);
+
+        Page<Product> products =
+                productRepository.findAllByOrderByProductCodeAsc(pageable);
+
+        return products.map(product -> new ProductDTO(
+                product.getProductCode(),
+                product.getProductName(),
+                product.getProductLine(),
+                product.getBuyPrice()
+        ));
     }
 }

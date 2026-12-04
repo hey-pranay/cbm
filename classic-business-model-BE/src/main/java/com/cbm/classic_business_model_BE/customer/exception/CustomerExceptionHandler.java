@@ -20,7 +20,7 @@ public class CustomerExceptionHandler {
     public ResponseEntity<Map<String, Object>> handleResponseStatusException(
             ResponseStatusException ex) {
 
-        Map<String, Object> response = new LinkedHashMap<>();
+        Map<String, Object> response = new LinkedHashMap();
 
         response.put("status", ex.getStatusCode().value());
         response.put("error", HttpStatus.valueOf(
@@ -37,7 +37,7 @@ public class CustomerExceptionHandler {
     public ResponseEntity<Map<String, Object>> handleInvalidJson(
             HttpMessageNotReadableException ex) {
 
-        Map<String, Object> response = new LinkedHashMap<>();
+        Map<String, Object> response = new LinkedHashMap();
 
         response.put("status", 400);
         response.put("error", "Bad Request");
@@ -51,7 +51,7 @@ public class CustomerExceptionHandler {
     public ResponseEntity<Map<String, Object>> handleTypeMismatch(
             MethodArgumentTypeMismatchException ex) {
 
-        Map<String, Object> response = new LinkedHashMap<>();
+        Map<String, Object> response = new LinkedHashMap();
 
         response.put("status", 400);
         response.put("error", "Bad Request");

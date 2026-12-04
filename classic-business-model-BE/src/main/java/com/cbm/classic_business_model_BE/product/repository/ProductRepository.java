@@ -1,14 +1,15 @@
 package com.cbm.classic_business_model_BE.product.repository;
 
 import com.cbm.classic_business_model_BE.product.entity.Product;
+
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
-
-import java.util.List;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 @Repository
 public interface ProductRepository
         extends JpaRepository<Product, String> {
 
-    List<Product> findAllByOrderByProductCodeAsc();
+    Page<Product> findAllByOrderByProductCodeAsc(Pageable pageable);
 }
