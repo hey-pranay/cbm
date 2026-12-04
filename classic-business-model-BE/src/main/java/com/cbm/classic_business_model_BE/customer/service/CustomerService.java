@@ -23,7 +23,6 @@ public class CustomerService {
         this.customerRepository = customerRepository;
     }
 
-
     public Page<Customer> getAllCustomers(int page) {
 
         if (page < 0) {
@@ -41,11 +40,15 @@ public class CustomerService {
         return customerRepository.findAll(pageable);
     }
 
-
     public Optional<Customer> getCustomerById(Integer id) {
         return customerRepository.findById(id);
     }
 
-    // NEW CODE ENDS HERE
+
+    public List<Customer> searchCustomers(String name) {
+        return customerRepository
+                .findByCustomerNameContainingIgnoreCase(name);
+    }
+
 
 }

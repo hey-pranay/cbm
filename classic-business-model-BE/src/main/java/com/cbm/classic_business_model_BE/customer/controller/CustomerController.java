@@ -36,4 +36,12 @@ public class CustomerController {
                 .map(ResponseEntity::ok)
                 .orElseGet(() -> ResponseEntity.notFound().build());
     }
+
+
+    @GetMapping("/search")
+    public List<Customer> searchCustomers(
+            @RequestParam("name") String name) {
+
+        return customerService.searchCustomers(name);
+    }
 }
